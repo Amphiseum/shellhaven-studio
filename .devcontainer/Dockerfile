@@ -36,23 +36,23 @@ RUN mkdir -p /usr/local/bin \
 
 RUN set -euo pipefail \
   && mkdir -p /nix/var/nix/gcroots/devcontainer /lib /lib64 /opt/nix-ld/lib \
-  && nix build --out-link /nix/var/nix/gcroots/devcontainer/nix-ld nixpkgs#nix-ld \
-  && nix build --out-link /nix/var/nix/gcroots/devcontainer/glibc nixpkgs#glibc.out \
-  && nix build --out-link /nix/var/nix/gcroots/devcontainer/cc-lib nixpkgs#stdenv.cc.cc.lib \
-  && nix build --out-link /nix/var/nix/gcroots/devcontainer/zlib nixpkgs#zlib.out \
-  && nix build --out-link /nix/var/nix/gcroots/devcontainer/openssl nixpkgs#openssl.out \
+  && NIX_LD_PKG="$(nix build --print-out-paths --out-link /nix/var/nix/gcroots/devcontainer/nix-ld nixpkgs#nix-ld)" \
+  && GLIBC_PKG="$(nix build --print-out-paths --out-link /nix/var/nix/gcroots/devcontainer/glibc nixpkgs#glibc.out)" \
+  && CC_LIB_PKG="$(nix build --print-out-paths --out-link /nix/var/nix/gcroots/devcontainer/cc-lib nixpkgs#stdenv.cc.cc.lib)" \
+  && ZLIB_PKG="$(nix build --print-out-paths --out-link /nix/var/nix/gcroots/devcontainer/zlib nixpkgs#zlib.out)" \
+  && OPENSSL_PKG="$(nix build --print-out-paths --out-link /nix/var/nix/gcroots/devcontainer/openssl nixpkgs#openssl.out)" \
   && ARCH="$(uname -m)" \
   && if [ "$ARCH" = "x86_64" ]; then \
-       ln -sf /nix/var/nix/gcroots/devcontainer/nix-ld/libexec/nix-ld /lib64/ld-linux-x86-64.so.2; \
-       ln -sf /nix/var/nix/gcroots/devcontainer/glibc/lib/ld-linux-x86-64.so.2 /opt/nix-ld/ld-linux; \
+       ln -sf "$NIX_LD_PKG/libexec/nix-ld" /lib64/ld-linux-x86-64.so.2; \
+       ln -sf "$GLIBC_PKG/lib/ld-linux-x86-64.so.2" /opt/nix-ld/ld-linux; \
      elif [ "$ARCH" = "aarch64" ]; then \
-       ln -sf /nix/var/nix/gcroots/devcontainer/nix-ld/libexec/nix-ld /lib/ld-linux-aarch64.so.1; \
-       ln -sf /nix/var/nix/gcroots/devcontainer/glibc/lib/ld-linux-aarch64.so.1 /opt/nix-ld/ld-linux; \
+       ln -sf "$NIX_LD_PKG/libexec/nix-ld" /lib/ld-linux-aarch64.so.1; \
+       ln -sf "$GLIBC_PKG/lib/ld-linux-aarch64.so.1" /opt/nix-ld/ld-linux; \
      fi \
-  && ln -sf /nix/var/nix/gcroots/devcontainer/cc-lib/lib/*.so* /opt/nix-ld/lib/ \
-  && ln -sf /nix/var/nix/gcroots/devcontainer/zlib/lib/*.so* /opt/nix-ld/lib/ \
-  && ln -sf /nix/var/nix/gcroots/devcontainer/openssl/lib/*.so* /opt/nix-ld/lib/ \
-  && ln -sf /nix/var/nix/gcroots/devcontainer/glibc/lib/*.so* /opt/nix-ld/lib/ \
+  && ln -sf "$CC_LIB_PKG"/lib/*.so* /opt/nix-ld/lib/ \
+  && ln -sf "$ZLIB_PKG"/lib/*.so* /opt/nix-ld/lib/ \
+  && ln -sf "$OPENSSL_PKG"/lib/*.so* /opt/nix-ld/lib/ \
+  && ln -sf "$GLIBC_PKG"/lib/*.so* /opt/nix-ld/lib/ \
   && test -e /opt/nix-ld/ld-linux \
   && test -e /opt/nix-ld/lib/libc.so.6 \
   && test -e /opt/nix-ld/lib/libstdc++.so.6 \
