@@ -1,0 +1,104 @@
+#!/bin/sh
+set -eu
+
+OUT=".devcontainer/docker-compose.host.yml"
+OS="$(uname -s)"
+
+if [ "$OS" = "Darwin" ]; then
+    cat <<'EOF' > "$OUT"
+services:
+  dev:
+    environment:
+      DISPLAY: host.docker.internal:0
+      GDK_BACKEND: x11
+EOF
+    exit 0
+fi
+
+WAYLAND_SOCK=""
+if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    CANDIDATE="${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}"
+    if [ -e "$CANDIDATE" ]; then
+        WAYLAND_SOCK="$(readlink -f "$CANDIDATE" 2>/dev/null || printf '%s' "$CANDIDATE")"
+    fi
+fi
+
+X11_DIR=""
+if [ -d "/mnt/wslg/.X11-unix" ]; then
+    X11_DIR="/mnt/wslg/.X11-unix"
+elif [ -d "/tmp/.X11-unix" ]; then
+    X11_DIR="/tmp/.X11-unix"
+fi
+
+XAUTH_FILE=""
+if [ -n "${XAUTHORITY:-}" ] && [ -f "$XAUTHORITY" ]; then
+    XAUTH_FILE="$XAUTHORITY"
+fi
+
+HAS_ENV=0
+HAS_VOL=0
+HAS_DEV=0
+
+if [ -n "$WAYLAND_SOCK" ]; then
+    HAS_ENV=1
+    HAS_VOL=1
+fi
+if [ -n "$X11_DIR" ]; then
+    HAS_VOL=1
+fi
+if [ -n "${DISPLAY:-}" ]; then
+    HAS_ENV=1
+fi
+if [ -n "$XAUTH_FILE" ]; then
+    HAS_ENV=1
+    HAS_VOL=1
+fi
+if [ -r "/dev/dri/renderD128" ]; then
+    HAS_DEV=1
+fi
+
+if [ "$HAS_ENV" -eq 0 ] && [ "$HAS_VOL" -eq 0 ] && [ "$HAS_DEV" -eq 0 ]; then
+    printf 'services:\n  dev: {}\n' > "$OUT"
+    exit 0
+fi
+
+{
+    printf 'services:\n'
+    printf '  dev:\n'
+
+    if [ "$HAS_ENV" -eq 1 ]; then
+        printf '    environment:\n'
+        if [ -n "$WAYLAND_SOCK" ]; then
+            printf '      XDG_RUNTIME_DIR: /tmp\n'
+            printf '      WAYLAND_DISPLAY: "%s"\n' "$WAYLAND_DISPLAY"
+            printf '      XDG_SESSION_TYPE: wayland\n'
+            printf '      GDK_BACKEND: wayland,x11\n'
+        elif [ -n "${DISPLAY:-}" ]; then
+            printf '      GDK_BACKEND: x11\n'
+        fi
+        if [ -n "${DISPLAY:-}" ]; then
+            printf '      DISPLAY: "%s"\n' "$DISPLAY"
+        fi
+        if [ -n "$XAUTH_FILE" ]; then
+            printf '      XAUTHORITY: /tmp/.Xauthority\n'
+        fi
+    fi
+
+    if [ "$HAS_VOL" -eq 1 ]; then
+        printf '    volumes:\n'
+        if [ -n "$WAYLAND_SOCK" ]; then
+            printf '      - "%s:/tmp/%s"\n' "$WAYLAND_SOCK" "$WAYLAND_DISPLAY"
+        fi
+        if [ -n "$X11_DIR" ]; then
+            printf '      - "%s:/tmp/.X11-unix"\n' "$X11_DIR"
+        fi
+        if [ -n "$XAUTH_FILE" ]; then
+            printf '      - "%s:/tmp/.Xauthority:ro"\n' "$XAUTH_FILE"
+        fi
+    fi
+
+    if [ "$HAS_DEV" -eq 1 ]; then
+        printf '    devices:\n'
+        printf '      - /dev/dri:/dev/dri\n'
+    fi
+} > "$OUT"

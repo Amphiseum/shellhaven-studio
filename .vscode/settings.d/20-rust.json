@@ -1,0 +1,7 @@
+{
+    "rust-analyzer.server.path": "rust-analyzer",
+    "[rust]": {
+        "editor.defaultFormatter": "statiolake.vscode-rustfmt",
+        "editor.formatOnSave": true
+    }
+}

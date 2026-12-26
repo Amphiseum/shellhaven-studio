@@ -1,0 +1,7 @@
+{
+    indent: 4
+    indent_char: "space"
+    line_length: 80
+    exclude: ["target/**", "node_modules/**", ".devenv/**", ".direnv/**"]
+    consistent_branches: "single_line"
+}

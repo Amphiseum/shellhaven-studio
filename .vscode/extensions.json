@@ -1,0 +1,21 @@
+{
+    "recommendations": [
+        "mkhl.direnv",
+        "tauri-apps.tauri-vscode",
+        "editorconfig.editorconfig",
+        "dustypomerleau.rust-syntax",
+        "rust-lang.rust-analyzer",
+        "statiolake.vscode-rustfmt",
+        "ms-vscode.vscode-typescript-next",
+        "pmneo.tsimporter",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "rvest.vs-code-prettier-eslint",
+        "kisstkondoros.vscode-codemetrics",
+        "massi.javascript-docstrings",
+        "mgmcdermott.vscode-language-babel",
+        "ms-vscode.js-debug-nightly",
+        "bbenoist.nix",
+        "jnoortheen.nix-ide"
+    ]
+}

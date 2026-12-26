@@ -1,0 +1,17 @@
+# editor
+.vscode/settings.json
+
+# devbox
+.direnv
+.devenv
+# .pre-commit-config.yaml
+
+# node
+node_modules
+
+# gest
+repomix-*.xml
+aigest-*.xml
+
+# devcontainer
+.devcontainer/docker-compose.host.yml

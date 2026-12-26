@@ -1,0 +1,6 @@
+{
+    "devDependencies": {
+        "@huggingface/prettier-plugin-vertical-align": "^0.3.1",
+        "prettier": "^3.10.3"
+    }
+}

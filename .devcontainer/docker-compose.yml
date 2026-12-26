@@ -1,0 +1,17 @@
+services:
+    dev:
+        build:
+            context: ..
+            dockerfile: .devcontainer/Dockerfile
+        init: true
+        ipc: host
+        command: sleep infinity
+        environment:
+            DEVCONTAINER: "true"
+            WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+        volumes:
+            - ..:/workspaces/shellhaven-studio:cached
+            - cargo-cache:/root/.cargo
+
+volumes:
+    cargo-cache:

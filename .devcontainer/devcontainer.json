@@ -1,0 +1,42 @@
+{
+    "name": "NixOS devenv (TypeScript + Tauri)",
+    "dockerComposeFile": ["docker-compose.yml", "docker-compose.host.yml"],
+    "service": "dev",
+    "workspaceFolder": "/workspaces/shellhaven-studio",
+    "remoteUser": "root",
+    "forwardPorts": [1420, 1421],
+    "portsAttributes": {
+        "1420": { "label": "Tauri / Vite Dev Server" },
+        "1421": { "label": "Vite HMR" }
+    },
+    "initializeCommand": [".devcontainer/init-host"],
+    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && (test -f .envrc && direnv allow || true) && nu scripts/devcontainer/merge-vscode-settings.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/link-devenv-tools.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/install-vscode-extensions.nu ${containerWorkspaceFolder}",
+    "postStartCommand": "nu scripts/devcontainer/merge-vscode-settings.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/link-devenv-tools.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/install-vscode-extensions.nu ${containerWorkspaceFolder}",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "mkhl.direnv",
+                "tauri-apps.tauri-vscode",
+                "editorconfig.editorconfig",
+                "dustypomerleau.rust-syntax",
+                "rust-lang.rust-analyzer",
+                "statiolake.vscode-rustfmt",
+                "ms-vscode.vscode-typescript-next",
+                "pmneo.tsimporter@2.0.1",
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "rvest.vs-code-prettier-eslint",
+                "kisstkondoros.vscode-codemetrics",
+                "massi.javascript-docstrings",
+                "mgmcdermott.vscode-language-babel",
+                "ms-vscode.js-debug-nightly",
+                "bbenoist.nix",
+                "jnoortheen.nix-ide@0.5.13"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "fish",
+                "direnv.restart.automatic": true
+            }
+        }
+    }
+}
