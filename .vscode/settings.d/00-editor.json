@@ -1,6 +1,5 @@
 {
-    "terminal.integrated.defaultProfile.linux": "fish",
-    "direnv.restart.automatic": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "terminal.integrated.shellIntegration.enabled": false
 }

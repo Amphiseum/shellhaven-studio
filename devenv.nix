@@ -56,13 +56,14 @@ in
       dev-pkgs = with pkgs; [
         cargo-tauri
         nixfmt
+        jujutsu
         nixd
+        grex
       ];
       main-pkgs = with pkgs; [
         gobject-introspection
         nixfmt
         pkg-config
-        wrapGAppsHook4
       ];
       shell-pkgs =
         let
@@ -77,6 +78,13 @@ in
             pipr
             bottom
             jq
+            tokei
+            git-graph
+            hyperfine
+            sd
+            dust
+            procs
+            tldr
           ];
           bat-pkgs =
             (with pkgs; [
@@ -103,6 +111,15 @@ in
     GIO_MODULE_DIR = "${pkgs.glib-networking}/lib/gio/modules";
     PKG_CONFIG_PATH = lib.makeSearchPathOutput "dev" "lib/pkgconfig" tauri-libs;
     LD_LIBRARY_PATH = lib.makeLibraryPath tauri-libs;
+  };
+
+  scripts = {
+    devenv-clean = {
+      exec = ''
+        nu "$DEVENV_ROOT/scripts/devenv/clean.nu" "$@"
+      '';
+      description = "Removes .devenv and .direnv dirs";
+    };
   };
 
   git-hooks.hooks = {

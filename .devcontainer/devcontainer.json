@@ -10,12 +10,11 @@
         "1421": { "label": "Vite HMR" }
     },
     "initializeCommand": [".devcontainer/init-host"],
-    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && (test -f .envrc && direnv allow || true) && nu scripts/devcontainer/merge-vscode-settings.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/link-devenv-tools.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/install-vscode-extensions.nu ${containerWorkspaceFolder}",
+    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && nu scripts/devcontainer/merge-vscode-settings.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/link-devenv-tools.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/install-vscode-extensions.nu ${containerWorkspaceFolder}",
     "postStartCommand": "nu scripts/devcontainer/merge-vscode-settings.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/link-devenv-tools.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/install-vscode-extensions.nu ${containerWorkspaceFolder}",
     "customizations": {
         "vscode": {
             "extensions": [
-                "mkhl.direnv",
                 "tauri-apps.tauri-vscode",
                 "editorconfig.editorconfig",
                 "dustypomerleau.rust-syntax",
@@ -34,8 +33,13 @@
                 "jnoortheen.nix-ide@0.5.13"
             ],
             "settings": {
-                "terminal.integrated.defaultProfile.linux": "fish",
-                "direnv.restart.automatic": true
+                "terminal.integrated.profiles.linux": {
+                    "devenv (fish)": {
+                        "path": "devenv",
+                        "args": ["shell", "--", "fish"]
+                    }
+                },
+                "terminal.integrated.defaultProfile.linux": "devenv (fish)"
             }
         }
     }
