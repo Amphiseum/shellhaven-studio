@@ -1,5 +1,11 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 let
+  system = pkgs.stdenv.hostPlatform.system;
   tauri-libs = with pkgs; [
     at-spi2-atk
     atkmm
@@ -53,13 +59,18 @@ in
 
   packages =
     let
-      dev-pkgs = with pkgs; [
-        cargo-tauri
-        nixfmt
-        jujutsu
-        nixd
-        grex
-      ];
+      dev-pkgs =
+        (with pkgs; [
+          cargo-tauri
+          nixfmt
+          jujutsu
+          nixd
+          grex
+        ])
+        ++ (with inputs; [
+          aigest.packages.${system}.default
+          narancia.packages.${system}.narancia
+        ]);
       main-pkgs = with pkgs; [
         gobject-introspection
         nixfmt

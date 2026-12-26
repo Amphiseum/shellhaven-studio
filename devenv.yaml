@@ -6,3 +6,10 @@ inputs:
         inputs:
             nixpkgs:
                 follows: nixpkgs
+    aigest:
+        url: github:givikuna/aigest
+        inputs:
+            nixpkgs:
+                follows: nixpkgs
+    narancia:
+        url: github:givikuna/narancia
