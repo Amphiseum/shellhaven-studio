@@ -1,6 +1,8 @@
 {
     "devDependencies": {
         "@huggingface/prettier-plugin-vertical-align": "^0.3.1",
-        "prettier": "^3.10.3"
+        "@types/node": "^26.6.12",
+        "prettier": "^3.10.3",
+        "typescript": "^7.1.2"
     }
 }

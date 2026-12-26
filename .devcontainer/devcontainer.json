@@ -1,5 +1,5 @@
 {
-    "name": "NixOS devenv (TypeScript + Tauri)",
+    "name": "Shellhaven NixOS with Devenv",
     "dockerComposeFile": ["docker-compose.yml", "docker-compose.host.yml"],
     "service": "dev",
     "workspaceFolder": "/workspaces/shellhaven-studio",
