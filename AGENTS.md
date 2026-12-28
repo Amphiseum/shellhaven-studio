@@ -13,7 +13,6 @@ Shellhaven Studio is a Tauri v2 + Vue (mounted via Astro) IDE integrated with Sh
 
 - Astro static pages live in `src/pages/`; the Vue IDE app lives in `src/app/`.
 - One feature = one folder in `src/app/features/<name>/` and `src-tauri/src/features/<name>/`.
-- Every feature exposes a manifest and is toggleable via layered JSON settings. Never hardcode feature toggles.
 - Frontend calls Tauri only through `src/platform/tauri/`. Backend `features/` must not depend on `app/commands/` or each other's internals.
 
 ## Code Style & Ceiling
