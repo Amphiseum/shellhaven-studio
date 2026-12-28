@@ -20,12 +20,14 @@ Goal: A bootable Tauri v2 + Astro + Vue desktop shell that can open a folder, br
 
 ### App & Repo Setup (`area: frontend`, `area: tauri`, `area: ci`)
 
-- [ ] Wire up Astro + Vue + `@tauri-apps/api` in `package.json` (`npm run dev`, `npm run build`) and align `src-tauri/tauri.conf.json` (`frontendDist`, bundle identifier `com.amphiseum.shellhaven-studio`)
-- [ ] Lock in editor core choice (CodeMirror 6 vs. Monaco vs. custom core) and document the decision in `docs/architecture/README.md`
-- [ ] Implement the core feature registry (`src/app/AppRoot.vue`, `src/app/registry.ts`, feature `manifest.ts` contract) and typed IPC wrapper (`src/platform/tauri/`)
-- [ ] Fix scaffold metadata (`src-tauri/Cargo.toml` swapped `license`/`repository`, case-sensitive `Labels.md` links, populate `SECURITY.md`)
+- [ ] Wire up Astro + Vue + `@tauri-apps/api` in `package.json` (`npm run dev`, `npm run build`)
+- [ ] Get a core editor
+- [ ] Implement the core feature registry (`src/app/AppRoot.vue`, `src/app/registry.ts`, feature `manifest.ts` contract)
+    - [ ] This one is a maybe
+- [ ] Fix and finalize scaffold metadata
 - [ ] Add GitHub Actions CI running `proj-lint`, `cargo test --workspace`, and `npm run format:check`
-- [ ] Create and set up the labels in the GitHub repository per documentation
+    - [ ] Note: public repo, means infinite CI time basically
+- [ ] Create and set up the labels in the GitHub repository per the documentation
 
 ### Core Editor & File Tree (`subarea: editor`, `subarea: file-tree`)
 
@@ -180,7 +182,7 @@ Goal: Make the IDE configurable via files and GUI, wire up feature toggles, and 
 ### Packaging (`area: nix`, `area: packaging`)
 
 - [ ] Replace placeholder `flake.nix` (`pkgs.hello`) with a real reproducible Nix package for Shellhaven Studio (`x86_64-linux`, `aarch64-linux`, `aarch64-darwin`)
-- [ ] Add NixOS / Home Manager / `amphipkgs` packaging metadata
+- [ ] Add NixOS / Home Manager packaging metadata
 
 ---
 
