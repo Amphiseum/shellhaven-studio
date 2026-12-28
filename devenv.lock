@@ -30,11 +30,11 @@
         "tauri-skills": "tauri-skills"
       },
       "locked": {
-        "lastModified": 1798429790,
-        "narHash": "sha256-9omEissQCtz1O2aQZz0af4XUlIneR2uyoc+kHnsvDO0=",
+        "lastModified": 1798430640,
+        "narHash": "sha256-bd0B0/J3bWRJaHbG/wDI863ksBcOMmtMBSRpRPvSM8g=",
         "owner": "amphiseum",
         "repo": "amphiskills",
-        "rev": "bf5337dffe8ec87ad051058ad6dca6d5ca2b0035",
+        "rev": "31d502f94075a8cafbf9555aa176aebf15bf717a",
         "type": "github"
       },
       "original": {

@@ -62,7 +62,6 @@ def main [root?: string] {
         let target = $"../../.agents/skills/($name)"
         let link = $dst_dir | path join $name
 
-        # Never clobber a real directory managed elsewhere
         if ($link | path type | default "") == "dir" {
             continue
         }

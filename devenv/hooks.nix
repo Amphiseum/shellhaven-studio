@@ -1,4 +1,3 @@
-# nix/devenv/hooks.nix
 { ... }:
 {
   git-hooks.hooks = {
@@ -9,7 +8,7 @@
 
     nufmt = {
       enable = true;
-      settings.configPath = ../../nufmt.nuon;
+      settings.configPath = ../nufmt.nuon;
       raw.stage_fixed = true;
     };
 
@@ -48,10 +47,17 @@
       pass_filenames = false;
     };
 
+    validate-local-skills = {
+      enable = true;
+      name = "validate-local-skills";
+      entry = "nu --no-config-file scripts/agents/validate-local-skills.nu";
+      files = "^\\.agents/skills/.*/SKILL\\.md$";
+    };
+
     narancia = {
       enable = true;
       name = "narancia";
-      entry = "sh -c \'narancia -f && git add narancia.txt\'";
+      entry = "sh -c 'narancia -f && git add narancia.txt'";
       pass_filenames = false;
       raw.always_run = true;
     };

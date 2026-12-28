@@ -41,6 +41,14 @@ shellhaven-studio/
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── deny.toml
+├── devenv/
+│   ├── hooks.nix
+│   ├── languages.nix
+│   ├── packages.nix
+│   ├── scripts.nix
+│   ├── shell.nix
+│   ├── skills.nix
+│   └── tauri.nix
 ├── devenv.lock
 ├── devenv.nix
 ├── devenv.yaml
@@ -70,15 +78,7 @@ shellhaven-studio/
 ├── LICENSE
 ├── narancia.txt
 ├── nix/
-│   ├── .keep
-│   └── devenv/
-│       ├── hooks.nix
-│       ├── languages.nix
-│       ├── packages.nix
-│       ├── scripts.nix
-│       ├── shell.nix
-│       ├── skills.nix
-│       └── tauri.nix
+│   └── .keep
 ├── nufmt.nuon
 ├── package-lock.json
 ├── package.json
@@ -88,7 +88,8 @@ shellhaven-studio/
 ├── rustfmt.toml
 ├── scripts/
 │   ├── agents/
-│   │   └── sync-claude-links.nu
+│   │   ├── sync-claude-links.nu
+│   │   └── validate-local-skills.nu
 │   ├── devcontainer/
 │   │   ├── install-vscode-extensions.nu
 │   │   ├── link-devenv-tools.nu
