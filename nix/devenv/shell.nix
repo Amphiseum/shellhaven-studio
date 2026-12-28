@@ -1,0 +1,17 @@
+{ pkgs, ... }:
+{
+  delta.enable = true;
+
+  enterShell = ''
+    vscode-merge-settings "$DEVENV_ROOT"
+  '';
+
+  packages = with pkgs; [
+    fd
+    tldr
+    eza
+    bottom
+    git-graph
+    hyperfine
+  ];
+}

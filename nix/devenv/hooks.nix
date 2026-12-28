@@ -1,0 +1,51 @@
+# nix/devenv/hooks.nix
+{ ... }:
+{
+  git-hooks.hooks = {
+    nixfmt = {
+      enable = true;
+      raw.stage_fixed = true;
+    };
+
+    nufmt = {
+      enable = true;
+      settings.configPath = ../../nufmt.nuon;
+      raw.stage_fixed = true;
+    };
+
+    rustfmt = {
+      enable = true;
+      raw.stage_fixed = true;
+    };
+
+    tombi-format = {
+      enable = true;
+      name = "tombi-format";
+      entry = "tombi format";
+      types = [ "toml" ];
+      raw.stage_fixed = true;
+    };
+
+    prettier = {
+      enable = true;
+      name = "prettier";
+      entry = "./node_modules/.bin/prettier --write --ignore-unknown";
+      files = "\\.(ts|tsx|js|jsx|mjs|cjs|vue|astro|json|css|scss|html|md|ya?ml)$";
+      raw.stage_fixed = true;
+    };
+
+    tombi-lint = {
+      enable = true;
+      name = "tombi-lint";
+      entry = "tombi lint";
+      types = [ "toml" ];
+    };
+
+    typos = {
+      enable = true;
+      name = "typos";
+      entry = "typos";
+      pass_filenames = false;
+    };
+  };
+}

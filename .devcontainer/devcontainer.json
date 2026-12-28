@@ -10,8 +10,8 @@
         "1421": { "label": "Vite HMR" }
     },
     "initializeCommand": [".devcontainer/init-host"],
-    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && nu scripts/devcontainer/merge-vscode-settings.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/link-devenv-tools.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/install-vscode-extensions.nu ${containerWorkspaceFolder}",
-    "postStartCommand": "nu scripts/devcontainer/merge-vscode-settings.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/link-devenv-tools.nu ${containerWorkspaceFolder} && nu scripts/devcontainer/install-vscode-extensions.nu ${containerWorkspaceFolder}",
+    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && devenv shell -- devcontainer-sync",
+    "postStartCommand": "devenv shell -- devcontainer-sync",
     "customizations": {
         "vscode": {
             "extensions": [
