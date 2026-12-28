@@ -13,3 +13,8 @@ inputs:
                 follows: nixpkgs
     narancia:
         url: github:givikuna/narancia
+    amphiskills:
+        url: github:amphiseum/amphiskills
+        inputs:
+            nixpkgs:
+                follows: nixpkgs

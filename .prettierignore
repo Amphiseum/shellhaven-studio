@@ -1,0 +1,11 @@
+.devenv/
+.direnv/
+.agents/skills/
+.claude/skills/
+node_modules/
+target/
+src-tauri/target/
+src-tauri/gen/
+dist/
+narancia.txt
+

@@ -33,9 +33,6 @@ docker compose -f .devcontainer/docker-compose.yml exec dev devenv shell -- proj
 
 Shared, tool-agnostic skills live in `.agents/skills/<prefix>-<name>/SKILL.md`:
 
-- `repo-*` — codebase workflows and architecture rules
-- `tools-*` — language, framework, and toolchain rules
-
 Cursor and Codex pick up `.agents/skills/` directly. For Claude Code, run:
 
 ```bash

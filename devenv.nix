@@ -6,5 +6,6 @@
     ./nix/devenv/scripts.nix
     ./nix/devenv/shell.nix
     ./nix/devenv/tauri.nix
+    ./nix/devenv/skills.nix
   ];
 }

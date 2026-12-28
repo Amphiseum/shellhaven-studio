@@ -2,6 +2,11 @@
 
 This is a document that changes a lot.
 
+As its a roadmap.
+
+Generally, changes are only in versions labeled as `planned`.
+Changes in `in progress` versions can happen too however.
+
 ## Status Legend
 
 🟢 Done
@@ -40,6 +45,7 @@ This is a document that changes a lot.
         - [ ] `git hooks`
         - [ ] `ramdajs`
         - [ ] `prettier`
+        - [ ] `tauri`
 
 ## v0.0.2 🔵
 

@@ -1,8 +1,9 @@
 shellhaven-studio/
 ├── .agents/
-│   └── README.md
-├── .claude/
-│   └── .keep
+│   ├── README.md
+│   └── skills/
+│       └── repo-changelog/
+│           └── SKILL.md
 ├── .devcontainer/
 │   ├── devcontainer.json
 │   ├── docker-compose.yml
@@ -17,6 +18,7 @@ shellhaven-studio/
 ├── .gitignore
 ├── .narancia.json
 ├── .pre-commit-config.yaml
+├── .prettierignore
 ├── .prettierrc
 ├── .tokeignore
 ├── .version
@@ -33,6 +35,7 @@ shellhaven-studio/
 ├── aigest.json
 ├── Cargo.lock
 ├── Cargo.toml
+├── CHANGELOG.md
 ├── CLAUDE.md
 ├── clippy.toml
 ├── CODE_OF_CONDUCT.md
@@ -48,17 +51,24 @@ shellhaven-studio/
 │   │   └── README.md
 │   ├── contributing/
 │   │   ├── Branches.md
+│   │   ├── Changelog.md
 │   │   ├── Commits.md
 │   │   ├── Issues.md
 │   │   ├── Labels.md
 │   │   ├── PRs.md
 │   │   └── README.md
-│   └── README.md
+│   ├── dev/
+│   │   └── README.md
+│   ├── Glossary.md
+│   ├── README.md
+│   └── spec/
+│       └── .keep
 ├── flake.lock
 ├── flake.nix
 ├── global.d.ts
 ├── knip.ts
 ├── LICENSE
+├── narancia.txt
 ├── nix/
 │   ├── .keep
 │   └── devenv/
@@ -67,11 +77,13 @@ shellhaven-studio/
 │       ├── packages.nix
 │       ├── scripts.nix
 │       ├── shell.nix
+│       ├── skills.nix
 │       └── tauri.nix
 ├── nufmt.nuon
 ├── package-lock.json
 ├── package.json
 ├── README.md
+├── ROADMAP.md
 ├── rust-toolchain.toml
 ├── rustfmt.toml
 ├── scripts/

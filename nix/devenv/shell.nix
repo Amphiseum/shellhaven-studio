@@ -4,6 +4,7 @@
 
   enterShell = ''
     vscode-merge-settings "$DEVENV_ROOT"
+    sync-agents
   '';
 
   packages = with pkgs; [

@@ -12,9 +12,10 @@ node_modules
 # rust
 target
 
-# gest
+# ai
 repomix-*.xml
 aigest-*.xml
+.claude
 
 # devcontainer
 .devcontainer/docker-compose.host.yml

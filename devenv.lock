@@ -20,6 +20,45 @@
         "type": "github"
       }
     },
+    "amphiskills": {
+      "inputs": {
+        "cachix-devenv": "cachix-devenv",
+        "nix-skills": "nix-skills",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "tauri-skills": "tauri-skills"
+      },
+      "locked": {
+        "lastModified": 1798429790,
+        "narHash": "sha256-9omEissQCtz1O2aQZz0af4XUlIneR2uyoc+kHnsvDO0=",
+        "owner": "amphiseum",
+        "repo": "amphiskills",
+        "rev": "bf5337dffe8ec87ad051058ad6dca6d5ca2b0035",
+        "type": "github"
+      },
+      "original": {
+        "owner": "amphiseum",
+        "repo": "amphiskills",
+        "type": "github"
+      }
+    },
+    "cachix-devenv": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798398955,
+        "narHash": "sha256-/Hrqw0rXPnVhd+jzMfaOGTacF7LYdmaIdjuhVIei3CU=",
+        "owner": "cachix",
+        "repo": "devenv",
+        "rev": "3e7e6941e0ce0fb4754a0c25e6523a25665cc142",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "devenv",
+        "type": "github"
+      }
+    },
     "devenv": {
       "locked": {
         "dir": "src/modules",
@@ -168,6 +207,22 @@
         "type": "github"
       }
     },
+    "nix-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790233682,
+        "narHash": "sha256-kpfzu06HYAMP/pmu3CRPQb+skIjZGByxvaUy7F08axw=",
+        "owner": "olafkfreund",
+        "repo": "nix-skills",
+        "rev": "f5c8e8b3b3255e323e5b84192d0b6ed2e79ef4f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "olafkfreund",
+        "repo": "nix-skills",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796840808,
@@ -256,6 +311,7 @@
     "root": {
       "inputs": {
         "aigest": "aigest",
+        "amphiskills": "amphiskills",
         "devenv": "devenv",
         "git-hooks": "git-hooks",
         "narancia": "narancia",
@@ -276,6 +332,22 @@
         "owner": "rust-lang",
         "ref": "nightly",
         "repo": "rust-analyzer",
+        "type": "github"
+      }
+    },
+    "tauri-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796406241,
+        "narHash": "sha256-bS+XY9w1GtucRvY1IP61D9hcpmXCWtlZRJu59b5HpFI=",
+        "owner": "fxckcode",
+        "repo": "tauri-skills",
+        "rev": "4b1eae04966cb50e240e2b01a0b3d205694c5a8e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fxckcode",
+        "repo": "tauri-skills",
         "type": "github"
       }
     }
