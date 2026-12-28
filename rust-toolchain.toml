@@ -1,0 +1,10 @@
+[toolchain]
+channel = "stable"
+profile = "default"
+components = [
+  "rustc",
+  "cargo",
+  "clippy",
+  "rustfmt",
+  "rust-analyzer",
+]

@@ -1,0 +1,6 @@
+{
+    "[toml]": {
+        "editor.defaultFormatter": "tombi-toml.tombi",
+        "editor.formatOnSave": true
+    }
+}

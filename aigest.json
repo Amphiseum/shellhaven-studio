@@ -1,1 +1,13 @@
-{}
+{
+    "dir": {
+        "node_modules": { "ignore": true },
+        "build": { "ignore": true },
+        "src-tauri/gen": { "ignore": true }
+    },
+    "excludeFile": [
+        "./Cargo.lock",
+        "./flake.lock",
+        "./devenv.lock",
+        "./package-lock.json"
+    ]
+}

@@ -1,7 +1,18 @@
 {
+    "name": "shellhaven-studio",
+    "private": false,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "knip": "knip"
+    },
     "devDependencies": {
         "@huggingface/prettier-plugin-vertical-align": "^0.3.1",
         "@types/node": "^26.6.12",
+        "knip": "^6.59.0",
         "prettier": "^3.10.3",
         "typescript": "^7.1.2"
     }

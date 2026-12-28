@@ -1,0 +1,31 @@
+[files]
+extend-exclude = [
+  "target/",
+  "src-tauri/target/",
+  "src-tauri/gen/",
+  "node_modules/",
+  ".devenv/",
+  ".direnv/",
+  "public/",
+  "Cargo.lock",
+  "package-lock.json",
+  "flake.lock",
+  "devenv.lock",
+]
+
+[default.extend-words]
+shellhaven = "shellhaven"
+amphiseum = "amphiseum"
+amphipkgs = "amphipkgs"
+mire = "mire"
+yndrium = "yndrium"
+distril = "distril"
+narancia = "narancia"
+aigest = "aigest"
+devenv = "devenv"
+direnv = "direnv"
+tokei = "tokei"
+tombi = "tombi"
+nufmt = "nufmt"
+knip = "knip"
+nuon = "nuon"

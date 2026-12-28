@@ -1,0 +1,10 @@
+msrv = "1.90"
+cognitive-complexity-threshold = 25
+too-many-arguments-threshold = 7
+too-many-lines-threshold = 120
+avoid-breaking-exported-api = true
+
+disallowed-methods = [
+  { path = "std::env::set_var", reason = "Mutating process env is unsafe/racy in multithreaded Tauri apps." },
+  { path = "std::env::remove_var", reason = "Mutating process env is unsafe/racy in multithreaded Tauri apps." },
+]

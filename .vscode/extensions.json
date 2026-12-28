@@ -15,6 +15,7 @@
         "mgmcdermott.vscode-language-babel",
         "ms-vscode.js-debug-nightly",
         "bbenoist.nix",
-        "jnoortheen.nix-ide"
+        "jnoortheen.nix-ide",
+        "tombi-toml.tombi"
     ]
 }

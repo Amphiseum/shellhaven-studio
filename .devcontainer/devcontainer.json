@@ -30,7 +30,8 @@
                 "mgmcdermott.vscode-language-babel",
                 "ms-vscode.js-debug-nightly",
                 "bbenoist.nix",
-                "jnoortheen.nix-ide@0.5.13"
+                "jnoortheen.nix-ide@0.5.13",
+                "tombi-toml.tombi"
             ],
             "settings": {
                 "terminal.integrated.profiles.linux": {
@@ -38,8 +39,7 @@
                         "path": "devenv",
                         "args": ["shell", "--", "fish"]
                     }
-                },
-                "terminal.integrated.defaultProfile.linux": "devenv (fish)"
+                }
             }
         }
     }

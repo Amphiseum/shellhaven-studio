@@ -1,9 +1,9 @@
 {
     "nix.enableLanguageServer": true,
-    "nix.serverPath": "nil",
+    "nix.serverPath": "nixd",
     "nix.formatterPath": "nixfmt",
     "nix.serverSettings": {
-        "nil": {
+        "nixd": {
             "formatting": {
                 "command": ["nixfmt"]
             }
