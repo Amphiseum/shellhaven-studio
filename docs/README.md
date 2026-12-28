@@ -1,5 +1,6 @@
 # Shellhaven Studio Documentation
 
-- **Architecture:** [docs/architecture/README.md](architecture/README.md)
-- **Contributing:** [docs/contributing/README.md](contributing/README.md)
-- **Labels (Issues & PRs):** [docs/contributing/LABELS.md](contributing/LABELS.md)
+- **Architecture:** [architecture/README.md](architecture/README.md)
+- **Contributing:** [contributing/README.md](contributing/README.md)
+- **Labels (Issues & PRs):** [contributing/README.md](contributing/LABELS.md)
+- **Development:** [dev/README.md](dev/README.md)

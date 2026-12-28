@@ -1,0 +1,147 @@
+shellhaven-studio/
+├── .agents/
+│   └── README.md
+├── .claude/
+│   └── .keep
+├── .devcontainer/
+│   ├── devcontainer.json
+│   ├── docker-compose.yml
+│   ├── Dockerfile
+│   ├── init-host
+│   └── init-host.cmd
+├── .editorconfig
+├── .envrc
+├── .gitattributes
+├── .github/
+│   └── .keep
+├── .gitignore
+├── .narancia.json
+├── .pre-commit-config.yaml
+├── .prettierrc
+├── .tokeignore
+├── .version
+├── .vscode/
+│   ├── extensions.json
+│   └── settings.d/
+│       ├── 00-editor.json
+│       ├── 10-typescript.json
+│       ├── 20-rust.json
+│       ├── 30-nix.json
+│       └── 40-toml.json
+├── AGENTS.md
+├── AI_POLICY.md
+├── aigest.json
+├── Cargo.lock
+├── Cargo.toml
+├── CLAUDE.md
+├── clippy.toml
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── deny.toml
+├── devenv.lock
+├── devenv.nix
+├── devenv.yaml
+├── docs/
+│   ├── ai/
+│   │   └── README.md
+│   ├── architecture/
+│   │   └── README.md
+│   ├── contributing/
+│   │   ├── Branches.md
+│   │   ├── Commits.md
+│   │   ├── Issues.md
+│   │   ├── Labels.md
+│   │   ├── PRs.md
+│   │   └── README.md
+│   └── README.md
+├── flake.lock
+├── flake.nix
+├── global.d.ts
+├── knip.ts
+├── LICENSE
+├── nix/
+│   ├── .keep
+│   └── devenv/
+│       ├── hooks.nix
+│       ├── languages.nix
+│       ├── packages.nix
+│       ├── scripts.nix
+│       ├── shell.nix
+│       └── tauri.nix
+├── nufmt.nuon
+├── package-lock.json
+├── package.json
+├── README.md
+├── rust-toolchain.toml
+├── rustfmt.toml
+├── scripts/
+│   ├── agents/
+│   │   └── sync-claude-links.nu
+│   ├── devcontainer/
+│   │   ├── install-vscode-extensions.nu
+│   │   ├── link-devenv-tools.nu
+│   │   └── merge-vscode-settings.nu
+│   ├── devenv/
+│   │   └── clean.nu
+│   ├── git-hooks/
+│   │   └── auto-format.nu
+│   └── README.md
+├── SECURITY.md
+├── src/
+│   ├── .keep
+│   ├── app/
+│   │   ├── .keep
+│   │   └── core/
+│   │       └── .keep
+│   ├── components/
+│   │   └── .keep
+│   ├── content/
+│   │   └── .keep
+│   ├── layouts/
+│   │   └── .keep
+│   ├── pages/
+│   │   ├── .keep
+│   │   └── docs/
+│   │       └── .keep
+│   ├── platform/
+│   │   ├── .keep
+│   │   └── tauri/
+│   │       └── .keep
+│   └── shared/
+│       ├── .keep
+│       ├── constants/
+│       │   └── .keep
+│       └── types/
+│           └── .keep
+├── src-tauri/
+│   ├── .gitignore
+│   ├── build.rs
+│   ├── capabilities/
+│   │   └── default.json
+│   ├── Cargo.toml
+│   ├── icons/
+│   │   ├── 128x128.png
+│   │   ├── 128x128@2x.png
+│   │   ├── 32x32.png
+│   │   ├── icon.icns
+│   │   ├── icon.ico
+│   │   ├── icon.png
+│   │   ├── Square107x107Logo.png
+│   │   ├── Square142x142Logo.png
+│   │   ├── Square150x150Logo.png
+│   │   ├── Square284x284Logo.png
+│   │   ├── Square30x30Logo.png
+│   │   ├── Square310x310Logo.png
+│   │   ├── Square44x44Logo.png
+│   │   ├── Square71x71Logo.png
+│   │   ├── Square89x89Logo.png
+│   │   └── StoreLogo.png
+│   ├── src/
+│   │   ├── core/
+│   │   │   └── .keep
+│   │   ├── lib.rs
+│   │   └── main.rs
+│   └── tauri.conf.json
+├── tombi.toml
+├── tsconfig.json
+└── typos.toml
