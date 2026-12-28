@@ -1,4 +1,7 @@
-{ ... }:
+{ pkgs, lib, ... }:
+let
+  tauri-libs = import ./modules/tauri-libs.nix pkgs;
+in
 {
   scripts = {
     # agents
@@ -64,12 +67,37 @@
       description = "Initial devbox setup: VS Code settings, agent skills, npm deps, and devcontainer tools";
     };
 
+    dev-code = {
+      exec = ''
+        vscode-merge-settings "$DEVENV_ROOT"
+        exec env -u DIRENV_DIFF -u DIRENV_WATCHES -u DIRENV_DIR -u LD_LIBRARY_PATH code "$DEVENV_ROOT"
+      '';
+      description = "Launch VS Code with a clean devenv environment";
+    };
+
     # proj and devenv
     devenv-clean = {
       exec = ''
         nu "$DEVENV_ROOT/scripts/devenv/clean.nu" "$@"
       '';
       description = "Remove .devenv and .direnv directories";
+    };
+
+    dev-doctor = {
+      exec = ''
+        nu "$DEVENV_ROOT/scripts/devenv/doctor.nu" "$@"
+      '';
+      description = "Verify env size, git, node_modules, and LSP/formatter health";
+    };
+
+    tauri-dev = {
+      exec = ''
+        export XDG_DATA_DIRS="${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}''${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
+        export GIO_MODULE_DIR="${pkgs.glib-networking}/lib/gio/modules"
+        export LD_LIBRARY_PATH="${lib.makeLibraryPath tauri-libs}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+        exec cargo tauri dev "$@"
+      '';
+      description = "Run Tauri dev server with scoped GTK/WebKit runtime libraries";
     };
 
     proj-fmt = {
