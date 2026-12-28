@@ -232,6 +232,7 @@ Goal: Full IDE intelligence (Language Support Tier 3) driven by user-configured 
 
 ### Packaging (`area: packaging`, `area: ci`)
 
+- [ ] Needs a self updater
 - [ ] Package for Pacstall
 - [ ] Package for Guix Channel
 - [ ] Automated release builds for Tauri bundles (`.AppImage`, `.deb`, `.rpm`, `.dmg`, `.msi`)
