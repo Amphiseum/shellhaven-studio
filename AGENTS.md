@@ -20,7 +20,7 @@ Shellhaven Studio is a Tauri v2 + Vue (mounted via Astro) IDE integrated with Sh
 - Prefer pure functions with side effects pushed to boundaries.
 - Do NOT introduce FP/monad libraries (`fp-ts`, `Effect`, etc.) or extra abstractions unless explicitly requested.
 - Rust is strict: no `unwrap()` or `panic!()` in library code; justify any `unsafe` block with a `// SAFETY:` comment. And `clippy` must pass with `-D warnings`.
-- Follow `CONTRIBUTING.md`, `AI_POLICY.md`, and `docs/contributing/LABELS.md`.
+- Follow `CONTRIBUTING.md`, `AI_POLICY.md`, and `docs/contributing/Labels.md`, `docs/contributing/Branches.md`, `docs/contributing/Changelog.md`, `docs/contributing/Commits.md`, `docs/ai/README.md`
 
 ## Permission Gates (Stop and Ask First)
 

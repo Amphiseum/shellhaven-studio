@@ -65,7 +65,7 @@ shellhaven-studio/
 │   │   ├── Changelog.md
 │   │   ├── Commits.md
 │   │   ├── Issues.md
-│   │   ├── LABELS.md
+│   │   ├── Labels.md
 │   │   ├── PRs.md
 │   │   └── README.md
 │   ├── dev/
