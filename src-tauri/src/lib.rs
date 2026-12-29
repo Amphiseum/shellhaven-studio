@@ -1,6 +1,17 @@
+mod app;
+mod core;
+
+use crate::core::directory;
+use app::commands;
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .manage(directory::directory_from_args(std::env::args_os()))
+        .invoke_handler(tauri::generate_handler![
+            commands::file_tree::opened_directory,
+            commands::file_tree::list_directory
+        ])
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(

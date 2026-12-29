@@ -112,7 +112,8 @@ shellhaven-studio/
 │   │   ├── core/
 │   │   │   └── .keep
 │   │   ├── Editor.vue
-│   │   └── FileTree.vue
+│   │   ├── FileTree.vue
+│   │   └── FileTreeItem.vue
 │   ├── components/
 │   │   └── .keep
 │   ├── content/
@@ -127,7 +128,8 @@ shellhaven-studio/
 │   ├── platform/
 │   │   ├── .keep
 │   │   └── tauri/
-│   │       └── .keep
+│   │       ├── .keep
+│   │       └── fileTree.ts
 │   └── shared/
 │       ├── .keep
 │       ├── constants/
@@ -158,8 +160,14 @@ shellhaven-studio/
 │   │   ├── Square89x89Logo.png
 │   │   └── StoreLogo.png
 │   ├── src/
+│   │   ├── app/
+│   │   │   ├── commands/
+│   │   │   │   ├── file_tree.rs
+│   │   │   │   └── mod.rs
+│   │   │   └── mod.rs
 │   │   ├── core/
-│   │   │   └── .keep
+│   │   │   ├── directory.rs
+│   │   │   └── mod.rs
 │   │   ├── lib.rs
 │   │   └── main.rs
 │   └── tauri.conf.json
