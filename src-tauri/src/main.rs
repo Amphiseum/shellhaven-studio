@@ -5,5 +5,5 @@
 )]
 
 fn main() {
-    app_lib::run();
+    shellhaven_studio_lib::run();
 }

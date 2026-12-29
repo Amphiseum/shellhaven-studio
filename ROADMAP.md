@@ -20,11 +20,11 @@ Goal: A bootable Tauri v2 + Astro + Vue desktop shell that can open a folder, br
 
 ### App & Repo Setup (`area: frontend`, `area: tauri`, `area: ci`)
 
-- [ ] Wire up Astro + Vue + `@tauri-apps/api` in `package.json` (`npm run dev`, `npm run build`)
-- [ ] Get a core editor
+- [x] Wire up Astro + Vue + `@tauri-apps/api` in `package.json` (`npm run dev`, `npm run build`)
+- [x] Get a core editor
 - [ ] Implement the core feature registry (`src/app/AppRoot.vue`, `src/app/registry.ts`, feature `manifest.ts` contract)
     - [ ] This one is a maybe
-- [ ] Fix and finalize scaffold metadata
+- [x] Fix and finalize scaffold metadata
 - [ ] Add GitHub Actions CI running `proj-lint`, `cargo test --workspace`, and `npm run format:check`
     - [ ] Note: public repo, means infinite CI time basically
 - [ ] Create and set up the labels in the GitHub repository per the documentation

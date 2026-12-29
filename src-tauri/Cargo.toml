@@ -1,9 +1,9 @@
 [package]
-name = "app"
-version = "0.1.0"
+name = "shellhaven-studio"
+version = "0.0.0"
 edition = "2024"
 rust-version = "1.90"
-description = "A Tauri App"
+description = "The IDE for Shellhaven"
 repository = "https://github.com/amphiseum/shellhaven-studio"
 license = "GPL-3.0-or-later"
 
@@ -11,7 +11,7 @@ license = "GPL-3.0-or-later"
 
 [lib]
 crate-type = ["cdylib", "rlib", "staticlib"]
-name = "app_lib"
+name = "shellhaven_studio_lib"
 
 [dependencies]
 log = "0.4"
