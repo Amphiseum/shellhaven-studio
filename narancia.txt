@@ -111,13 +111,16 @@ shellhaven-studio/
 │   ├── app/
 │   │   ├── App.vue
 │   │   ├── core/
+│   │   │   ├── keybinds.ts
 │   │   │   └── openedFile.ts
-│   │   └── features/
-│   │       ├── editor/
-│   │       │   └── Editor.vue
-│   │       └── file-tree/
-│   │           ├── FileTree.vue
-│   │           └── FileTreeItem.vue
+│   │   ├── features/
+│   │   │   ├── editor/
+│   │   │   │   ├── Editor.vue
+│   │   │   │   └── editorKeybinds.ts
+│   │   │   └── file-tree/
+│   │   │       ├── FileTree.vue
+│   │   │       └── FileTreeItem.vue
+│   │   └── globalKeybinds.ts
 │   ├── components/
 │   │   └── .keep
 │   ├── content/

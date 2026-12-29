@@ -1,39 +1,13 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from "vue";
-import { isDirty, openedFile, saveFile } from "../../core/openedFile";
-
-function onKeydown(event: KeyboardEvent) {
-    const isSave =
-        (event.ctrlKey || event.metaKey)
-        && !event.shiftKey
-        && !event.altKey
-        && event.key.toLowerCase() === "s";
-    if (!isSave) return;
-
-    event.preventDefault();
-    if (!event.repeat) saveFile();
-}
-
-function onEditorKeydown(event: KeyboardEvent) {
-    if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
-
-    const key = event.key.toLowerCase();
-    const isRedo = event.shiftKey ? key === "z" : key === "y";
-    const isUndo = !event.shiftKey && key === "z";
-    if (!isUndo && !isRedo) return;
-
-    event.preventDefault();
-    document.execCommand(isUndo ? "undo" : "redo");
-}
+import { handleKeybinds } from "../../core/keybinds";
+import { isDirty, openedFile } from "../../core/openedFile";
+import { editorKeybinds } from "./editorKeybinds";
 
 function onInput(event: Event) {
     const textarea = event.target as HTMLTextAreaElement;
     if (!openedFile.value || !textarea.isConnected) return;
     openedFile.value.text = textarea.value;
 }
-
-onMounted(() => window.addEventListener("keydown", onKeydown));
-onUnmounted(() => window.removeEventListener("keydown", onKeydown));
 </script>
 
 <template>
@@ -46,7 +20,6 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
             <p
                 v-if="openedFile.openError || openedFile.saveError"
                 class="error"
-                role="alert"
             >
                 {{ openedFile.openError || openedFile.saveError }}
             </p>
@@ -55,7 +28,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
                 :value="openedFile.text"
                 spellcheck="false"
                 @input="onInput"
-                @keydown="onEditorKeydown"
+                @keydown="handleKeybinds($event, editorKeybinds)"
             />
         </template>
     </section>
