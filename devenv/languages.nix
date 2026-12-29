@@ -1,5 +1,13 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
+let
+  # for nightly to get unstable niceties
+  unstable-rustfmt = import ./modules/unstable-rustfmt.nix { inherit pkgs inputs; };
+in
 {
+  packages = [ unstable-rustfmt ];
+
+  env.RUSTFMT = "${unstable-rustfmt}/bin/rustfmt";
+
   languages.javascript = {
     enable = true;
     lsp.enable = true;
@@ -19,7 +27,6 @@
       "rustc"
       "cargo"
       "clippy"
-      "rustfmt"
       "rust-analyzer"
     ];
   };

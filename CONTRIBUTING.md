@@ -17,7 +17,7 @@ Thank you for considering contributing to Shellhaven Studio.
 - [Commits](docs/contributing/Commits.md)
 - [Issues](docs/contributing/Issues.md)
 - [Pull Requests](docs/contributing/PRs.md)
-- [Labels](docs/contributing/LABELS.md)
+- [Labels](docs/contributing/Labels.md)
 - [Architecture Overview](docs/architecture/README.md)
 
 ## Protected Paths

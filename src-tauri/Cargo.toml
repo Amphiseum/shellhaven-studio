@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.90"
 description = "A Tauri App"
-repository = "GPL-3.0-or-later"
-license = ""
+repository = "https://github.com/amphiseum/shellhaven-studio"
+license = "GPL-3.0-or-later"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 

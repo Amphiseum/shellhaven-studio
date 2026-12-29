@@ -46,7 +46,8 @@ shellhaven-studio/
 │   ├── hooks.nix
 │   ├── languages.nix
 │   ├── modules/
-│   │   └── tauri-libs.nix
+│   │   ├── tauri-libs.nix
+│   │   └── unstable-rustfmt.nix
 │   ├── packages.nix
 │   ├── scripts.nix
 │   ├── shell.nix
@@ -65,7 +66,7 @@ shellhaven-studio/
 │   │   ├── Changelog.md
 │   │   ├── Commits.md
 │   │   ├── Issues.md
-│   │   ├── LABELS.md
+│   │   ├── Labels.md
 │   │   ├── PRs.md
 │   │   └── README.md
 │   ├── dev/
@@ -99,7 +100,8 @@ shellhaven-studio/
 │   │   └── merge-vscode-settings.nu
 │   ├── devenv/
 │   │   ├── clean.nu
-│   │   └── doctor.nu
+│   │   ├── doctor.nu
+│   │   └── sync-deps.fish
 │   ├── git-hooks/
 │   │   └── auto-format.nu
 │   └── README.md
