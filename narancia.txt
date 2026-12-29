@@ -33,6 +33,7 @@ shellhaven-studio/
 ├── AGENTS.md
 ├── AI_POLICY.md
 ├── aigest.json
+├── astro.config.mjs
 ├── Cargo.lock
 ├── Cargo.toml
 ├── CHANGELOG.md
@@ -62,7 +63,7 @@ shellhaven-studio/
 │   │   ├── Changelog.md
 │   │   ├── Commits.md
 │   │   ├── Issues.md
-│   │   ├── Labels.md
+│   │   ├── LABELS.md
 │   │   ├── PRs.md
 │   │   └── README.md
 │   ├── dev/
@@ -104,8 +105,11 @@ shellhaven-studio/
 │   ├── .keep
 │   ├── app/
 │   │   ├── .keep
-│   │   └── core/
-│   │       └── .keep
+│   │   ├── App.vue
+│   │   ├── core/
+│   │   │   └── .keep
+│   │   ├── Editor.vue
+│   │   └── FileTree.vue
 │   ├── components/
 │   │   └── .keep
 │   ├── content/
@@ -114,8 +118,9 @@ shellhaven-studio/
 │   │   └── .keep
 │   ├── pages/
 │   │   ├── .keep
-│   │   └── docs/
-│   │       └── .keep
+│   │   ├── docs/
+│   │   │   └── .keep
+│   │   └── index.astro
 │   ├── platform/
 │   │   ├── .keep
 │   │   └── tauri/
