@@ -286,7 +286,7 @@ Goal: Full IDE intelligence (Language Support Tier 3) driven by user-configured 
 
 ---
 
-## v0.0.11 - Debugger (DAP) 🔵
+## v0.0.12 - Debugger (DAP) 🔵
 
 ### Debugger (`subarea: debugger`)
 
@@ -300,7 +300,7 @@ Goal: Full IDE intelligence (Language Support Tier 3) driven by user-configured 
 
 ---
 
-## v0.0.12 - Task Runner 🔵
+## v0.0.13 - Task Runner 🔵
 
 ### Tasks (`subarea: tasks`)
 
@@ -310,7 +310,7 @@ Goal: Full IDE intelligence (Language Support Tier 3) driven by user-configured 
 
 ---
 
-## v0.0.13 - Workspaces & Sessions 🔵
+## v0.0.14 - Workspaces & Sessions 🔵
 
 ### Workspace State (`subarea: editor`, `subarea: file-tree`)
 
@@ -320,7 +320,7 @@ Goal: Full IDE intelligence (Language Support Tier 3) driven by user-configured 
 
 ---
 
-## v0.0.14 - Deeper Git Tools 🔵
+## v0.0.15 - Deeper Git Tools 🔵
 
 ### Git (`subarea: git`)
 
@@ -330,7 +330,7 @@ Goal: Full IDE intelligence (Language Support Tier 3) driven by user-configured 
 
 ---
 
-## v0.0.15 - Hardening & Docs 🔵
+## v0.0.16 - Hardening & Docs 🔵
 
 ### Perf, Security & Docs (`type: perf`, `type: security`, `type: docs`)
 
