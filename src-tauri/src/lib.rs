@@ -9,8 +9,10 @@ pub fn run() {
     tauri::Builder::default()
         .manage(directory::directory_from_args(std::env::args_os()))
         .invoke_handler(tauri::generate_handler![
-            commands::file_tree::opened_directory,
-            commands::file_tree::list_directory
+            commands::directory::opened_directory,
+            commands::directory::list_directory,
+            commands::directory::read_file,
+            commands::directory::write_file
         ])
         .setup(|app| {
             if cfg!(debug_assertions) {

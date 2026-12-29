@@ -8,6 +8,8 @@ This changelog follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
+- Text editor with save functions, undo/redo, file tree. File opening is limited to only one file for now.
+
 ### Changed
 
 ### Deprecated

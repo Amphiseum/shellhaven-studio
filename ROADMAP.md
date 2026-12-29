@@ -32,12 +32,12 @@ Goal: A bootable Tauri v2 + Astro + Vue desktop shell that can open a folder, br
 ### Core Editor & File Tree (`subarea: editor`, `subarea: file-tree`)
 
 - [ ] Build a GUI text editor view
-    - [ ] Account for open file
-    - [ ] Saving
+    - [x] Account for open file
+    - [x] Saving
     - [ ] Save as
-    - [ ] undo/redo
+    - [x] undo/redo
 - [ ] Add a file tree browser rooted at the opened directory
-    - [ ] Open directory dialog & CLI path launch (`shellhaven-studio <path>`)
+    - [x] Open directory dialog & CLI path launch (`shellhaven-studio <path>`)
     - [ ] Create new files
     - [ ] Create new directories
     - [ ] Rename and delete files/directories (with confirmation)

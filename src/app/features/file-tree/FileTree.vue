@@ -6,7 +6,7 @@ import {
     listDirectory,
     openedDirectory,
     type FileData,
-} from "../platform/tauri/fileTree";
+} from "../../../platform/tauri/directory";
 
 const children = ref<FileData[]>([]);
 
@@ -31,9 +31,10 @@ onMounted(async () => {
 
 <style scoped>
 .file-tree {
+    display: flex;
+    flex-direction: column;
     width: 240px;
     padding: 12px;
-    overflow: auto;
     background: #bababa;
 }
 
@@ -43,7 +44,10 @@ h2 {
 }
 
 ul {
+    flex: 1;
+    min-height: 0;
     margin: 0;
     padding: 0;
+    overflow: auto;
 }
 </style>

@@ -1,6 +1,12 @@
 <script setup lang="ts">
-import Editor from "./Editor.vue";
-import FileTree from "./FileTree.vue";
+import { onUnmounted } from "vue";
+import { onWindowClose } from "../platform/tauri/window";
+import { confirmDiscard } from "./core/openedFile";
+import Editor from "./features/editor/Editor.vue";
+import FileTree from "./features/file-tree/FileTree.vue";
+
+const stopListening = onWindowClose(confirmDiscard);
+onUnmounted(async () => (await stopListening)());
 </script>
 
 <template>
@@ -13,6 +19,7 @@ import FileTree from "./FileTree.vue";
 <style>
 body {
     margin: 0;
+    overflow: hidden;
 }
 </style>
 

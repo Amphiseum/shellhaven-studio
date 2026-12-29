@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { listDirectory, type FileData } from "../platform/tauri/fileTree";
+import {
+    listDirectory,
+    type FileData,
+} from "../../../platform/tauri/directory";
+import { openedFile, openFile } from "../../core/openedFile";
 
 const props = defineProps<{ data: FileData }>();
 
@@ -23,7 +27,15 @@ async function toggle() {
         >
             {{ expanded ? "v" : ">" }} {{ data.name }}
         </button>
-        <span v-else>{{ data.name }}</span>
+        <button
+            v-else
+            type="button"
+            class="file"
+            :class="{ opened: openedFile?.path === data.path }"
+            @click="openFile(data.path)"
+        >
+            {{ data.name }}
+        </button>
 
         <ul v-if="expanded">
             <FileTreeItem
@@ -48,10 +60,15 @@ button {
     font: inherit;
     color: inherit;
     cursor: pointer;
+    white-space: nowrap;
 }
 
-span,
+.file,
 ul {
     padding-left: 14px;
+}
+
+.opened {
+    font-weight: bold;
 }
 </style>

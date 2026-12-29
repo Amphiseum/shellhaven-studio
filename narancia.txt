@@ -107,13 +107,15 @@ shellhaven-studio/
 ├── src/
 │   ├── .keep
 │   ├── app/
-│   │   ├── .keep
 │   │   ├── App.vue
 │   │   ├── core/
-│   │   │   └── .keep
-│   │   ├── Editor.vue
-│   │   ├── FileTree.vue
-│   │   └── FileTreeItem.vue
+│   │   │   └── openedFile.ts
+│   │   └── features/
+│   │       ├── editor/
+│   │       │   └── Editor.vue
+│   │       └── file-tree/
+│   │           ├── FileTree.vue
+│   │           └── FileTreeItem.vue
 │   ├── components/
 │   │   └── .keep
 │   ├── content/
@@ -121,15 +123,14 @@ shellhaven-studio/
 │   ├── layouts/
 │   │   └── .keep
 │   ├── pages/
-│   │   ├── .keep
 │   │   ├── docs/
 │   │   │   └── .keep
 │   │   └── index.astro
 │   ├── platform/
 │   │   ├── .keep
 │   │   └── tauri/
-│   │       ├── .keep
-│   │       └── fileTree.ts
+│   │       ├── directory.ts
+│   │       └── window.ts
 │   └── shared/
 │       ├── .keep
 │       ├── constants/
@@ -162,7 +163,7 @@ shellhaven-studio/
 │   ├── src/
 │   │   ├── app/
 │   │   │   ├── commands/
-│   │   │   │   ├── file_tree.rs
+│   │   │   │   ├── directory.rs
 │   │   │   │   └── mod.rs
 │   │   │   └── mod.rs
 │   │   ├── core/
