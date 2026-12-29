@@ -100,7 +100,8 @@ shellhaven-studio/
 │   │   └── merge-vscode-settings.nu
 │   ├── devenv/
 │   │   ├── clean.nu
-│   │   └── doctor.nu
+│   │   ├── doctor.nu
+│   │   └── sync-deps.fish
 │   ├── git-hooks/
 │   │   └── auto-format.nu
 │   └── README.md

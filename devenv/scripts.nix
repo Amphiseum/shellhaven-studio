@@ -122,5 +122,12 @@ in
       '';
       description = "Run all Rust, TOML, spelling, and TypeScript checks";
     };
+
+    sync-deps = {
+      exec = ''
+        fish --no-config "$DEVENV_ROOT/scripts/devenv/sync-deps.fish" "$DEVENV_ROOT"
+      '';
+      description = "Sync npm dependencies when package.json or package-lock.json changes";
+    };
   };
 }
