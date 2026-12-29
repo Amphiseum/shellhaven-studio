@@ -45,6 +45,8 @@ shellhaven-studio/
 ├── devenv/
 │   ├── hooks.nix
 │   ├── languages.nix
+│   ├── modules/
+│   │   └── tauri-libs.nix
 │   ├── packages.nix
 │   ├── scripts.nix
 │   ├── shell.nix
@@ -96,7 +98,8 @@ shellhaven-studio/
 │   │   ├── link-devenv-tools.nu
 │   │   └── merge-vscode-settings.nu
 │   ├── devenv/
-│   │   └── clean.nu
+│   │   ├── clean.nu
+│   │   └── doctor.nu
 │   ├── git-hooks/
 │   │   └── auto-format.nu
 │   └── README.md

@@ -53,24 +53,18 @@ Single-user:
 curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --no-daemon
 ```
 
-After installation, from the root of this repository run:
+After installation, declaratively install `devenv` and `direnv` for nix.
+
+If you do not want to figure this out, you can install imperatively as follows:
 
 ```BASH
-nix-shell -p devenv direnv
+nix profile install nixpkgs#devenv nixpkgs#direnv
 ```
 
-This will place you in a shell with `devenv` and `direnv`.
-
-Once in said shell, run:
+Afterwards, from the root of this repo run:
 
 ```BASH
 direnv allow
-```
-
-Once inside, install frontend dependencies with:
-
-```BASH
-npm install
 ```
 
 Now, you can open `VSCode` via:
