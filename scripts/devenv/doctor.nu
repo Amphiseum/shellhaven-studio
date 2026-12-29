@@ -4,11 +4,15 @@ def main [] {
     mut failed = false
 
     let env_sizes = (
-        $env
-        | transpose k v
-        | each {|r|
-            let len = $r.v | into string | str length --grapheme-clusters
-            { name: $r.k, bytes: $len }
+        ^env -0
+        | split row (char nul)
+        | where {|entry| $entry | str contains "=" }
+        | each {|entry|
+            let parts = $entry | split row --number 2 "="
+            {
+                name: ($parts | first)
+                bytes: ($parts | last | str length)
+            }
         }
         | sort-by bytes --reverse
     )
@@ -21,7 +25,7 @@ def main [] {
     } else if $total > 131072 {
         print --stderr $"WARN: total env size is ($total) bytes."
     } else {
-        print $"OK: env size ($total) bytes (largest: ($largest.name) = ($largest.bytes) bytes)"
+        print $"OK: env size ($total) bytes [largest: ($largest.name) = ($largest.bytes) bytes]"
     }
 
     let git_check = (^git status --porcelain | complete)
