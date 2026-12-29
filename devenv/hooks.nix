@@ -1,4 +1,12 @@
-{ ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  unstable-rustfmt = import ./modules/unstable-rustfmt.nix { inherit pkgs inputs; };
+in
 {
   git-hooks.hooks = {
     nixfmt = {
@@ -14,6 +22,8 @@
 
     rustfmt = {
       enable = true;
+      package = lib.mkForce unstable-rustfmt;
+      entry = lib.mkForce "${unstable-rustfmt}/bin/rustfmt --edition 2024";
       raw.stage_fixed = true;
     };
 

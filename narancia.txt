@@ -46,7 +46,8 @@ shellhaven-studio/
 │   ├── hooks.nix
 │   ├── languages.nix
 │   ├── modules/
-│   │   └── tauri-libs.nix
+│   │   ├── tauri-libs.nix
+│   │   └── unstable-rustfmt.nix
 │   ├── packages.nix
 │   ├── scripts.nix
 │   ├── shell.nix
